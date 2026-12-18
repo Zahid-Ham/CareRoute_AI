@@ -1,0 +1,54 @@
+/* ============================================================================
+ * CareRoute AI — Design Tokens (4px scale, typography, radii, elevation, z-index)
+ * ============================================================================ */
+
+:root {
+  /* Typography */
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale (clamp for responsive legibility without oversized dashboard headers) */
+  --text-display: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-page-title: clamp(1.375rem, 1.8vw, 1.625rem);
+  --text-section-title: 1.125rem;
+  --text-component-title: 0.9375rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-caption: 0.75rem;
+  --text-metric: clamp(1.25rem, 1.8vw, 1.5rem);
+
+  /* Spacing scale (4px increments) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+
+  /* Layout & Container Tokens */
+  --container-max: 80rem; /* 1280px */
+  --gutter-mobile: 1rem;
+  --gutter-tablet: 1.5rem;
+  --gutter-desktop: 2rem;
+
+  /* Radii (restrained healthcare UI) */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+
+  /* Touch & Interactive Targets */
+  --touch-target-min: 2.75rem; /* 44px */
+
+  /* Layering / Z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+}

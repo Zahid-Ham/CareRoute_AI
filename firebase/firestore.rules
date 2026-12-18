@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Deny-by-default security posture until role-scoped vertical slices are implemented.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

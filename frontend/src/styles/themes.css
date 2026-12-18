@@ -1,0 +1,86 @@
+/* ============================================================================
+ * CareRoute AI — Light (Default) & Dark Theme Semantic Tokens
+ * ============================================================================ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #f0fdfa;
+  --color-on-primary: #ffffff;
+  --color-primary-solid: #0f766e;
+  --color-primary-solid-hover: #115e59;
+  --color-on-primary-solid: #ffffff;
+
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f1f5f9;
+  --color-surface-elevated: #ffffff;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-critical: #dc2626;
+  --color-critical-soft: #fef2f2;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+  --color-info: #2563eb;
+  --color-info-soft: #eff6ff;
+
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0f766e;
+
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #14b8a6;
+  --color-primary-soft: rgb(45 212 191 / 0.12);
+  --color-on-primary: #042f2e;
+  --color-primary-solid: #0f766e;
+  --color-primary-solid-hover: #0d9488;
+  --color-on-primary-solid: #ffffff;
+
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-surface-secondary: #1e293b;
+  --color-surface-elevated: #1e293b;
+
+  --color-text: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #334155;
+  --color-border-strong: #475569;
+
+  --color-critical: #f87171;
+  --color-critical-soft: rgb(248 113 113 / 0.14);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgb(251 191 36 / 0.14);
+  --color-success: #4ade80;
+  --color-success-soft: rgb(74 222 128 / 0.14);
+  --color-info: #60a5fa;
+  --color-info-soft: rgb(96 165 250 / 0.14);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.45);
+  --focus-ring: 0 0 0 2px #0b1120, 0 0 0 4px #2dd4bf;
+
+  --scrollbar-track: #0b1120;
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+}
