@@ -1,7 +1,7 @@
 import { Suspense, lazy, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { FileText, ShieldCheck } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { toast } from 'sonner';
 import { useSimulation } from '../simulation/SimulationContext.jsx';
 import { pageVariants } from '../../utils/motion.js';
@@ -17,6 +17,7 @@ import { PatientAssessmentForm } from './PatientAssessmentForm.jsx';
 import { AmbulanceSelector } from './AmbulanceSelector.jsx';
 import { WizardNavigation } from './WizardNavigation.jsx';
 import { CARERecommendationEngine } from '../care/CARERecommendationEngine.jsx';
+import { DispatchConfirmation } from '../dispatch/DispatchConfirmation.jsx';
 
 const IncidentLocationMap = lazy(() =>
   import('./IncidentLocationMap.jsx').then((mod) => ({ default: mod.IncidentLocationMap }))
@@ -120,6 +121,16 @@ export function EmergencyIntakeWizard() {
         <motion.div key={4} variants={pageVariants} initial="initial" animate="animate">
           <CARERecommendationEngine onBack={handlePrevious} onConfirmStep={() => setDraftStep(5)} />
         </motion.div>
+      ) : currentStep === 5 ? (
+        <motion.div key={5} variants={pageVariants} initial="initial" animate="animate">
+          <DispatchConfirmation
+            onBack={handlePrevious}
+            onJumpToStep={(step) => {
+              setErrors({});
+              setDraftStep(step);
+            }}
+          />
+        </motion.div>
       ) : (
         <>
           <motion.div
@@ -207,27 +218,6 @@ export function EmergencyIntakeWizard() {
                     updateDraft({ selectedAmbulanceId });
                   }}
                 />
-              )}
-
-              {currentStep === 5 && (
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-success-soft)] text-[var(--color-success)]">
-                      <ShieldCheck size={18} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h2 className="text-[length:var(--text-component-title)] font-semibold text-[var(--color-text)]">
-                        Confirm &amp; Assign (Upcoming Frame)
-                      </h2>
-                      <p className="text-[length:var(--text-caption)] text-[var(--color-text-secondary)]">
-                        Final human approval and atomic capacity commitment for{' '}
-                        <strong>{draftCase.selectedHospitalId || 'selected hospital'}</strong> and{' '}
-                        <strong>{selectedAmb?.label || 'staged ambulance'}</strong> will be enabled
-                        in the next frame.
-                      </p>
-                    </div>
-                  </div>
-                </div>
               )}
             </div>
 

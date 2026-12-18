@@ -32,6 +32,9 @@ export function evaluateHospitalEligibility(hospital, draftCase, criteria = DEFA
   const effectiveBeds = Math.floor((hospital.availableBeds ?? 0) * capMult);
   const effectiveIcu = Math.floor((hospital.icuBeds ?? 0) * capMult);
 
+  if (draftCase?.excludedHospitalIds?.includes(hospital.id)) {
+    reasons.push('Excluded for this case after hospital decline (re-evaluation required).');
+  }
   if (hospital.acceptingEmergency === false) {
     reasons.push('Not currently accepting emergency arrivals (simulated).');
   }

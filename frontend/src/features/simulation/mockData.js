@@ -290,6 +290,17 @@ export const INITIAL_CASES = [
     severity: 'Critical',
     locationLabel: 'Bandra (W)',
     summary: '62-year-old, acute chest pain',
+    patient: {
+      age: '62',
+      gender: 'Male',
+      consciousness: 'Conscious',
+      symptoms: 'Severe chest pain, shortness of breath, sweating',
+      condition: 'Suspected acute coronary syndrome (simulated)',
+      medicalHistory: 'Hypertension, Type 2 diabetes',
+      vitals: { heartRate: '112', bloodPressure: '158/94', spo2: '93', respiratoryRate: '22' },
+    },
+    requiredCapabilities: ['Cardiac Care', 'ICU'],
+    hospitalAcceptanceStatus: 'Pending',
     coordinates: [72.8335, 19.0585],
     status: 'En route',
     assignedAmbulanceId: 'AMB-01',
@@ -318,6 +329,17 @@ export const INITIAL_CASES = [
     severity: 'High',
     locationLabel: 'Andheri (E)',
     summary: 'Multiple injuries, highway junction',
+    patient: {
+      age: '34',
+      gender: 'Male',
+      consciousness: 'Conscious',
+      symptoms: 'Right femur fracture, lacerations, mild hypotension',
+      condition: 'Motor vehicle collision trauma (simulated)',
+      medicalHistory: 'None reported',
+      vitals: { heartRate: '104', bloodPressure: '102/68', spo2: '96', respiratoryRate: '20' },
+    },
+    requiredCapabilities: ['Trauma Care', 'Emergency Surgery'],
+    hospitalAcceptanceStatus: 'Pending',
     coordinates: [72.874, 19.118],
     status: 'Assigned',
     assignedAmbulanceId: 'AMB-02',
@@ -345,6 +367,17 @@ export const INITIAL_CASES = [
     severity: 'Critical',
     locationLabel: 'Ghatkopar (E)',
     summary: '28-year-old, major trauma',
+    patient: {
+      age: '28',
+      gender: 'Female',
+      consciousness: 'Drowsy',
+      symptoms: 'Blunt abdominal trauma, dyspnea, tachycardia',
+      condition: 'Fall from height (simulated)',
+      medicalHistory: 'No known allergies',
+      vitals: { heartRate: '118', bloodPressure: '94/60', spo2: '92', respiratoryRate: '24' },
+    },
+    requiredCapabilities: ['Trauma Care', 'ICU', 'Emergency Surgery'],
+    hospitalAcceptanceStatus: 'Accepted',
     coordinates: [72.9085, 19.084],
     status: 'Dispatched',
     assignedAmbulanceId: 'AMB-03',
@@ -365,5 +398,84 @@ export const INITIAL_CASES = [
       { stage: 'Arriving', time: 'Pending', completed: false },
       { stage: 'At Hospital', time: 'Pending', completed: false },
     ],
+  },
+];
+
+export const INITIAL_COORDINATION_REQUESTS = [
+  {
+    id: 'REQ-ER-1042',
+    caseId: 'ER-1042',
+    hospitalId: 'hosp-kem',
+    hospitalName: 'KEM Hospital',
+    ambulanceId: 'AMB-01',
+    status: 'Pending',
+    createdAt: new Date(Date.now() - 6 * 60000).toISOString(),
+    communicationHistory: [],
+    prepChecklist: [],
+  },
+  {
+    id: 'REQ-ER-1043',
+    caseId: 'ER-1043',
+    hospitalId: 'hosp-cooper',
+    hospitalName: 'Cooper Hospital',
+    ambulanceId: 'AMB-02',
+    status: 'Pending',
+    createdAt: new Date(Date.now() - 4 * 60000).toISOString(),
+    communicationHistory: [],
+    prepChecklist: [],
+  },
+  {
+    id: 'REQ-ER-1044',
+    caseId: 'ER-1044',
+    hospitalId: 'hosp-sion',
+    hospitalName: 'Sion Hospital',
+    ambulanceId: 'AMB-03',
+    status: 'Accepted',
+    createdAt: new Date(Date.now() - 10 * 60000).toISOString(),
+    acceptedAt: new Date(Date.now() - 7 * 60000).toISOString(),
+    communicationHistory: [],
+    prepChecklist: [
+      { id: 'prep-team', label: 'Confirm emergency department receiving team', completed: true },
+      { id: 'prep-bed', label: 'Reserve & ready ICU / Emergency bed', completed: true },
+      { id: 'prep-ot', label: 'Confirm Emergency OT & trauma bay availability', completed: false },
+      {
+        id: 'prep-specialist',
+        label: 'Notify on-call specialist at Sion Hospital',
+        completed: false,
+      },
+      {
+        id: 'prep-handover',
+        label: 'Review incoming patient summary & prepare handover log',
+        completed: false,
+      },
+    ],
+  },
+];
+
+export const INITIAL_RESERVATIONS = {
+  'ER-1044': {
+    caseId: 'ER-1044',
+    hospitalId: 'hosp-sion',
+    resources: {
+      emergencyBeds: 1,
+      icuBeds: 1,
+      operatingTheatre: 1,
+      specialists: 1,
+    },
+    createdAt: new Date(Date.now() - 7 * 60000).toISOString(),
+  },
+};
+
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: 'notif-init-1',
+    type: 'info',
+    title: 'Incoming Request: ER-1042',
+    message:
+      'AMB-01 (Cardiac Emergency, Critical) assigned to KEM Hospital. Awaiting hospital acceptance.',
+    caseId: 'ER-1042',
+    hospitalId: 'hosp-kem',
+    createdAt: new Date(Date.now() - 6 * 60000).toISOString(),
+    read: false,
   },
 ];

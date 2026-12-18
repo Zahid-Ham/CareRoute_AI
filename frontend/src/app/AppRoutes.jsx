@@ -5,6 +5,8 @@ import { LandingPage } from '../features/landing/LandingPage.jsx';
 import { UpcomingSliceNotice } from '../features/landing/UpcomingSliceNotice.jsx';
 import { SimulationProvider } from '../features/simulation/SimulationContext.jsx';
 import { CommandCenterPage } from '../features/dispatcher/CommandCenterPage.jsx';
+import { ActiveCasesPage } from '../features/dispatcher/ActiveCasesPage.jsx';
+import { HospitalCoordinationPage } from '../features/hospital/HospitalCoordinationPage.jsx';
 import { NewEmergencyPage } from '../features/intake/NewEmergencyPage.jsx';
 import { AppSectionPlaceholder } from '../features/dispatcher/AppSectionPlaceholder.jsx';
 
@@ -37,24 +39,8 @@ export function AppRoutes() {
         <Route index element={<Navigate to="/app/command-center" replace />} />
         <Route path="command-center" element={<CommandCenterPage />} />
         <Route path="new-emergency" element={<NewEmergencyPage />} />
-        <Route
-          path="active-cases"
-          element={
-            <AppSectionPlaceholder
-              title="Active Emergency Cases"
-              description="Full case list, status transitions, commitment tracking, and handover controls will be implemented in upcoming frames."
-            />
-          }
-        />
-        <Route
-          path="hospitals"
-          element={
-            <AppSectionPlaceholder
-              title="Partner Hospitals & Readiness"
-              description="Detailed hospital capabilities, simulated readiness scores, and resource release estimates will be implemented in upcoming frames."
-            />
-          }
-        />
+        <Route path="active-cases" element={<ActiveCasesPage />} />
+        <Route path="hospitals" element={<HospitalCoordinationPage />} />
         <Route
           path="ambulances"
           element={
